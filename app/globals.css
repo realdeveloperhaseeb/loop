@@ -8,12 +8,20 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 96px;
 }
 
 body {
   @apply bg-white text-ink antialiased;
   font-family: var(--font-outfit);
+  font-size: 17.5px;
+  line-height: 1.7;
+}
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 18px;
+  }
 }
 
 @layer components {
@@ -22,24 +30,24 @@ body {
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5
-           text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-all
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4
+           text-base font-semibold text-white shadow-lg shadow-accent/25 transition-all
            hover:bg-accent-dark hover:shadow-accent/40 hover:-translate-y-0.5 active:translate-y-0;
   }
 
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-accent
-           px-7 py-3 text-sm font-semibold text-accent transition-all
+           px-8 py-[14px] text-base font-semibold text-accent transition-all
            hover:bg-accent hover:text-white;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full bg-accent-light px-4 py-1.5
-           text-xs font-semibold uppercase tracking-[0.18em] text-accent-dark;
+    @apply inline-flex items-center gap-2 rounded-full bg-accent-light px-4 py-2
+           text-[13px] font-bold uppercase tracking-[0.18em] text-accent-dark;
   }
 
   .section-title {
-    @apply text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.6rem] lg:leading-[1.1];
+    @apply text-[2rem] font-bold tracking-tight text-ink sm:text-[2.6rem] lg:text-[3.1rem] lg:leading-[1.08];
   }
 
   .card {
@@ -72,8 +80,37 @@ body {
   }
 }
 .marquee-track {
-  animation: marquee 35s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track,
+  .animate-float,
+  .animate-fade-up {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

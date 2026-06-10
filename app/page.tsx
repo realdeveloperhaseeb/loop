@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Header from "@/components/Header";
 import Counter from "@/components/Counter";
+import Reveal from "@/components/Reveal";
 
 /* ----------------------------- Data ----------------------------- */
 
@@ -144,36 +145,43 @@ export default function Home() {
   return (
     <>
       <Header />
+      <Reveal />
       <main id="top">
         {/* ===================== HERO ===================== */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#04261d] via-[#063a2b] to-[#019A69] pt-[72px] text-white">
-          <div className="pointer-events-none absolute inset-0 opacity-[0.15] [background-image:radial-gradient(circle,white_1px,transparent_1px)] [background-size:26px_26px]" />
-          <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent/40 blur-3xl" />
-          <div className="container-x relative grid items-center gap-12 py-20 lg:grid-cols-2 lg:py-28">
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#04261d] via-[#06392b] to-[#017a53] pt-[78px] text-white">
+          <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle,white_1px,transparent_1px)] [background-size:30px_30px]" />
+          <div className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-accent/30 blur-[120px]" />
+          <div className="container-x relative grid items-center gap-14 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
             <div className="animate-fade-up">
-              <span className="eyebrow bg-white/15 text-white">
-                Applied AI · Pakistan
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.18em]">
+                <span className="h-2 w-2 rounded-full bg-accent" /> Applied AI ·
+                Pakistan
               </span>
-              <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 text-[2.75rem] font-extrabold leading-[1.05] tracking-tight sm:text-[3.5rem] lg:text-[4.25rem]">
                 Application of{" "}
-                <span className="text-white/95">Artificial Intelligence</span>
+                <span className="bg-gradient-to-r from-white to-accent-light bg-clip-text text-transparent">
+                  Artificial Intelligence
+                </span>
               </h1>
-              <p className="mt-5 max-w-xl text-lg font-medium text-white/85">
-                Upskilling with AI for Professionals in the Public &amp; Private
-                Sector.
+              <p className="mt-6 max-w-xl text-xl font-semibold text-white/90 sm:text-2xl">
+                Upskilling with AI for professionals in the public &amp; private
+                sector.
               </p>
-              <p className="mt-4 max-w-xl text-white/75">
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
                 We help industries train professional resources in the
-                application of AI in business intelligence, business processes,
-                healthcare, finance, education, and other areas.
+                application of AI across business intelligence, business
+                processes, healthcare, finance, and education.
               </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <a href="#programs" className="btn-primary bg-white !text-accent-dark hover:bg-white/90">
-                  Learn More
+              <div className="mt-9 flex flex-wrap gap-4">
+                <a
+                  href="#programs"
+                  className="btn-primary bg-white !text-accent-dark hover:bg-white/90"
+                >
+                  Explore Programs
                 </a>
                 <a
                   href="#contact"
-                  className="btn-outline border-white text-white hover:bg-white hover:text-accent-dark"
+                  className="btn-outline border-white/70 text-white hover:bg-white hover:text-accent-dark"
                 >
                   Talk to Us
                 </a>
@@ -181,14 +189,14 @@ export default function Home() {
             </div>
 
             <div className="relative animate-fade-up [animation-delay:150ms]">
-              <div className="absolute inset-0 -rotate-3 rounded-[2rem] bg-white/10" />
+              <div className="absolute -inset-3 -rotate-2 rounded-[2.25rem] bg-white/[0.07] backdrop-blur-sm" />
               <Image
                 src="/images/hero.jpg"
                 alt="Professionals applying Artificial Intelligence"
                 width={1024}
                 height={706}
                 priority
-                className="relative rounded-[2rem] border border-white/20 shadow-2xl"
+                className="relative animate-float rounded-[2rem] border border-white/20 shadow-2xl"
               />
             </div>
           </div>
@@ -217,7 +225,7 @@ export default function Home() {
         {/* ===================== ABOUT ===================== */}
         <section id="about" className="py-24">
           <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-            <div className="relative order-2 lg:order-1">
+            <div className="reveal relative order-2 lg:order-1">
               <div className="absolute -left-5 -top-5 -z-10 h-full w-full rounded-[2rem] bg-accent-light" />
               <Image
                 src="/images/who-we-are.jpg"
@@ -227,13 +235,13 @@ export default function Home() {
                 className="rounded-[2rem] shadow-xl"
               />
             </div>
-            <div className="order-1 lg:order-2">
+            <div className="reveal order-1 lg:order-2" data-delay="120">
               <span className="eyebrow">Who We Are</span>
-              <h2 className="section-title mt-4">
+              <h2 className="section-title mt-5">
                 Pioneers in digital literacy for digital entrepreneurs in
                 Pakistan
               </h2>
-              <p className="mt-6 text-lg text-ink/70">
+              <p className="mt-6 text-xl leading-relaxed text-ink/70">
                 Our social campaigns are truly based on real-time solutions to
                 the problems faced by our youth in economic empowerment. We
                 strongly believe that our programs will empower not only our
@@ -241,14 +249,17 @@ export default function Home() {
                 creating ripples that spell progress not just for individuals,
                 but for the country.
               </p>
-              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-8 grid gap-4 sm:grid-cols-2">
                 {[
                   "Industry-ready projects",
                   "Hands-on training",
                   "Real economic empowerment",
                   "Women & youth focused",
                 ].map((f) => (
-                  <li key={f} className="flex items-center gap-2.5 text-ink/80">
+                  <li
+                    key={f}
+                    className="flex items-center gap-3 text-lg text-ink/80"
+                  >
                     <CheckIcon />
                     <span className="font-medium">{f}</span>
                   </li>
@@ -264,22 +275,23 @@ export default function Home() {
         {/* ===================== PROGRAMS ===================== */}
         <section id="programs" className="bg-accent-light/40 py-24">
           <div className="container-x">
-            <div className="mx-auto max-w-2xl text-center">
+            <div className="reveal mx-auto max-w-2xl text-center">
               <span className="eyebrow">Our Trainings &amp; Programs</span>
-              <h2 className="section-title mt-4">
+              <h2 className="section-title mt-5">
                 Transformative trainings &amp; programs for life mastery
               </h2>
-              <p className="mt-5 text-lg text-ink/70">
+              <p className="mt-5 text-xl text-ink/70">
                 Empower your journey with programs designed to take you from
                 understanding AI to building real-world AI solutions.
               </p>
             </div>
 
-            <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-              {PROGRAMS.map((p) => (
+            <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {PROGRAMS.map((p, i) => (
                 <article
                   key={p.title}
-                  className="group overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgba(0,0,0,0.05)] transition-all hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(1,154,105,0.18)]"
+                  data-delay={i * 90}
+                  className="reveal group overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_64px_rgba(1,154,105,0.2)]"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
@@ -287,16 +299,18 @@ export default function Home() {
                       alt={p.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover transition-transform duration-[600ms] group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
                   </div>
-                  <div className="p-7">
-                    <h3 className="text-lg font-bold text-ink">{p.title}</h3>
-                    <p className="mt-2 text-sm text-ink/65">{p.desc}</p>
+                  <div className="p-8">
+                    <h3 className="text-2xl font-bold text-ink">{p.title}</h3>
+                    <p className="mt-3 text-[17px] leading-relaxed text-ink/65">
+                      {p.desc}
+                    </p>
                     <a
                       href="#contact"
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors group-hover:text-accent-dark"
+                      className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-accent transition-all group-hover:gap-3 group-hover:text-accent-dark"
                     >
                       Learn more <ArrowIcon />
                     </a>
@@ -310,23 +324,29 @@ export default function Home() {
         {/* ===================== JOURNEY ===================== */}
         <section className="py-24">
           <div className="container-x">
-            <div className="mx-auto max-w-2xl text-center">
+            <div className="reveal mx-auto max-w-2xl text-center">
               <span className="eyebrow">What&apos;s your main learning goal?</span>
-              <h2 className="section-title mt-4">The AI learning journey</h2>
-              <p className="mt-5 text-lg text-ink/70">
+              <h2 className="section-title mt-5">The AI learning journey</h2>
+              <p className="mt-5 text-xl text-ink/70">
                 A clear, four-stage path that meets you where you are and takes
                 you where you want to be.
               </p>
             </div>
 
-            <div className="relative mt-16 grid gap-7 md:grid-cols-2 lg:grid-cols-4">
-              {JOURNEY.map((j) => (
-                <div key={j.step} className="card relative">
-                  <span className="text-5xl font-bold text-accent/15">
+            <div className="relative mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+              {JOURNEY.map((j, i) => (
+                <div
+                  key={j.step}
+                  data-delay={i * 110}
+                  className="card reveal group relative"
+                >
+                  <span className="text-6xl font-extrabold text-accent/15 transition-colors group-hover:text-accent/30">
                     {j.step}
                   </span>
-                  <h3 className="mt-2 text-lg font-bold text-ink">{j.title}</h3>
-                  <p className="mt-2 text-sm text-ink/65">{j.desc}</p>
+                  <h3 className="mt-3 text-xl font-bold text-ink">{j.title}</h3>
+                  <p className="mt-3 text-[17px] leading-relaxed text-ink/65">
+                    {j.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -336,40 +356,43 @@ export default function Home() {
         {/* ===================== TESTIMONIALS ===================== */}
         <section className="bg-ink py-24 text-white">
           <div className="container-x">
-            <div className="mx-auto max-w-2xl text-center">
+            <div className="reveal mx-auto max-w-2xl text-center">
               <span className="eyebrow bg-white/10 text-accent">
                 Hear from our clients
               </span>
-              <h2 className="section-title mt-4 text-white">
+              <h2 className="section-title mt-5 text-white">
                 Our clients love working with us
               </h2>
-              <p className="mt-5 text-lg text-white/70">
+              <p className="mt-5 text-xl text-white/70">
                 Just read what they have to say.
               </p>
             </div>
 
-            <div className="mt-14 grid gap-7 lg:grid-cols-3">
-              {TESTIMONIALS.map((t) => (
+            <div className="mt-16 grid gap-8 lg:grid-cols-3">
+              {TESTIMONIALS.map((t, i) => (
                 <figure
                   key={t.name}
-                  className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-8"
+                  data-delay={i * 110}
+                  className="reveal flex flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-9 transition-colors hover:border-accent/40 hover:bg-white/[0.06]"
                 >
                   <QuoteIcon />
-                  <blockquote className="mt-4 flex-1 text-white/85">
+                  <blockquote className="mt-5 flex-1 text-lg leading-relaxed text-white/85">
                     {t.quote}
                   </blockquote>
-                  <figcaption className="mt-6 flex items-center gap-4 border-t border-white/10 pt-6">
+                  <figcaption className="mt-7 flex items-center gap-4 border-t border-white/10 pt-6">
                     <Image
                       src={t.img}
                       alt={t.name}
-                      width={52}
-                      height={52}
-                      className="rounded-full object-cover"
-                      style={{ height: 52, width: 52 }}
+                      width={56}
+                      height={56}
+                      className="rounded-full object-cover ring-2 ring-accent/40"
+                      style={{ height: 56, width: 56 }}
                     />
                     <div>
-                      <p className="font-semibold text-white">{t.name}</p>
-                      <p className="text-sm text-white/60">{t.role}</p>
+                      <p className="text-lg font-semibold text-white">
+                        {t.name}
+                      </p>
+                      <p className="text-[15px] text-white/60">{t.role}</p>
                     </div>
                   </figcaption>
                 </figure>
@@ -381,29 +404,29 @@ export default function Home() {
         {/* ===================== GUIDE / BOOK ===================== */}
         <section className="py-24">
           <div className="container-x">
-            <div className="grid items-center gap-12 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-accent-light to-white p-8 ring-1 ring-accent/10 lg:grid-cols-[0.9fr_1.1fr] lg:p-14">
+            <div className="reveal grid items-center gap-12 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-accent-light to-white p-8 ring-1 ring-accent/10 lg:grid-cols-[0.9fr_1.1fr] lg:p-14">
               <div className="flex justify-center">
                 <Image
                   src="/images/book.jpg"
                   alt="A Guide for Digital Entrepreneurs in eCommerce"
                   width={300}
                   height={400}
-                  className="w-56 rotate-[-4deg] rounded-xl shadow-2xl transition-transform hover:rotate-0 lg:w-72"
+                  className="w-56 rotate-[-4deg] rounded-xl shadow-2xl transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] lg:w-72"
                 />
               </div>
               <div>
                 <span className="eyebrow">Free Resource</span>
-                <h2 className="section-title mt-4">
+                <h2 className="section-title mt-5">
                   A Guide for Digital Entrepreneurs in eCommerce
                 </h2>
-                <p className="mt-5 text-ink/70">
+                <p className="mt-5 text-lg leading-relaxed text-ink/70">
                   This comprehensive guide is designed to empower entrepreneurs
                   to launch and grow a successful digital business — focusing on
                   the flourishing eCommerce model, a proven path to generating
                   passive income. From foundational strategies to advanced growth
                   techniques, it provides a roadmap for success.
                 </p>
-                <p className="mt-3 font-semibold text-accent-dark">
+                <p className="mt-4 text-lg font-semibold text-accent-dark">
                   — Faiza Khalid
                 </p>
                 <a href="#contact" className="btn-primary mt-7">
@@ -417,19 +440,23 @@ export default function Home() {
         {/* ===================== DEVELOPMENT ===================== */}
         <section className="bg-accent-light/40 py-24">
           <div className="container-x">
-            <div className="mx-auto max-w-2xl text-center">
+            <div className="reveal mx-auto max-w-2xl text-center">
               <span className="eyebrow">Roadmap to Success</span>
-              <h2 className="section-title mt-4">
+              <h2 className="section-title mt-5">
                 Get a roadmap to success with professional growth
               </h2>
             </div>
-            <div className="mt-14 grid gap-7 md:grid-cols-3">
-              {DEVELOPMENT.map((d) => (
-                <div key={d.title} className="card text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-white">
+            <div className="mt-16 grid gap-8 md:grid-cols-3">
+              {DEVELOPMENT.map((d, i) => (
+                <div
+                  key={d.title}
+                  data-delay={i * 110}
+                  className="card reveal group text-center"
+                >
+                  <div className="mx-auto flex h-[72px] w-[72px] items-center justify-center rounded-2xl bg-accent text-white shadow-lg shadow-accent/30 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
                     <svg
-                      width="30"
-                      height="30"
+                      width="34"
+                      height="34"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -440,8 +467,10 @@ export default function Home() {
                       {d.icon}
                     </svg>
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-ink">{d.title}</h3>
-                  <p className="mt-2 text-sm text-ink/65">{d.desc}</p>
+                  <h3 className="mt-6 text-2xl font-bold text-ink">{d.title}</h3>
+                  <p className="mt-3 text-[17px] leading-relaxed text-ink/65">
+                    {d.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -451,12 +480,12 @@ export default function Home() {
         {/* ===================== COUNTERS ===================== */}
         <section className="bg-gradient-to-r from-accent-dark to-accent py-16 text-white">
           <div className="container-x grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {STATS.map((s) => (
-              <div key={s.label} className="text-center">
-                <p className="text-4xl font-bold sm:text-5xl">
+            {STATS.map((s, i) => (
+              <div key={s.label} className="reveal text-center" data-delay={i * 90}>
+                <p className="text-5xl font-extrabold sm:text-6xl">
                   <Counter end={s.end} suffix={s.suffix} />
                 </p>
-                <p className="mt-2 text-sm font-medium uppercase tracking-wide text-white/80">
+                <p className="mt-3 text-[15px] font-semibold uppercase tracking-[0.15em] text-white/80">
                   {s.label}
                 </p>
               </div>
@@ -467,34 +496,38 @@ export default function Home() {
         {/* ===================== AI INNOVATION LAB ===================== */}
         <section id="lab" className="py-24">
           <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-            <div>
+            <div className="reveal">
               <span className="eyebrow">AI Innovation Lab</span>
-              <h2 className="section-title mt-4">
+              <h2 className="section-title mt-5">
                 Where ideas become industry-ready AI solutions
               </h2>
-              <p className="mt-6 text-lg text-ink/70">
+              <p className="mt-6 text-xl leading-relaxed text-ink/70">
                 Our AI Innovation Lab is a launchpad for learners and teams to
                 move from concept to deployment. We pair hands-on training with
                 real, industry-ready projects so resources are equipped to build
                 solutions that create measurable impact across business,
                 healthcare, finance, and education.
               </p>
-              <ul className="mt-7 space-y-3">
+              <ul className="mt-8 space-y-4">
                 {[
                   "Mentored, project-based learning",
                   "Real client problems, real outcomes",
                   "A bridge between industry and equipped talent",
                 ].map((f) => (
-                  <li key={f} className="flex items-center gap-3 text-ink/80">
+                  <li
+                    key={f}
+                    className="flex items-center gap-3 text-lg text-ink/80"
+                  >
                     <CheckIcon /> <span className="font-medium">{f}</span>
                   </li>
                 ))}
               </ul>
-              <a href="#contact" className="btn-primary mt-8">
+              <a href="#contact" className="btn-primary mt-9">
                 Partner with the Lab
               </a>
             </div>
-            <div className="relative">
+            <div className="reveal relative" data-delay="120">
+              <div className="absolute -right-4 -top-4 -z-10 h-full w-full rounded-[2rem] bg-accent-light" />
               <Image
                 src="/images/lab.jpg"
                 alt="AI Innovation Lab"
@@ -509,11 +542,11 @@ export default function Home() {
         {/* ===================== COMMUNITY ===================== */}
         <section className="bg-accent-light/40 py-24">
           <div className="container-x">
-            <div className="mx-auto max-w-2xl text-center">
+            <div className="reveal mx-auto max-w-2xl text-center">
               <span className="eyebrow">Connect</span>
-              <h2 className="section-title mt-4">Join our community</h2>
+              <h2 className="section-title mt-5">Join our community</h2>
             </div>
-            <div className="mt-14 grid gap-7 md:grid-cols-2">
+            <div className="mt-16 grid gap-8 md:grid-cols-2">
               {[
                 {
                   img: "/images/community-youth.jpg",
@@ -527,25 +560,26 @@ export default function Home() {
                   desc: "Connect with a like-minded, helping, women-only community.",
                   cta: "Click here",
                 },
-              ].map((c) => (
+              ].map((c, i) => (
                 <article
                   key={c.title}
-                  className="group relative overflow-hidden rounded-3xl"
+                  data-delay={i * 120}
+                  className="reveal group relative overflow-hidden rounded-3xl shadow-lg"
                 >
                   <Image
                     src={c.img}
                     alt={c.title}
                     width={600}
                     height={400}
-                    className="h-72 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-80 w-full object-cover transition-transform duration-[600ms] group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-                    <h3 className="text-xl font-bold">{c.title}</h3>
-                    <p className="mt-2 text-sm text-white/85">{c.desc}</p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-9 text-white">
+                    <h3 className="text-2xl font-bold">{c.title}</h3>
+                    <p className="mt-2 text-[17px] text-white/85">{c.desc}</p>
                     <a
                       href="#contact"
-                      className="mt-4 inline-flex items-center gap-1.5 font-semibold text-white"
+                      className="mt-4 inline-flex items-center gap-2 text-lg font-semibold text-white transition-all group-hover:gap-3"
                     >
                       {c.cta} <ArrowIcon />
                     </a>
@@ -559,35 +593,41 @@ export default function Home() {
         {/* ===================== LEARNING HUB / BLOG ===================== */}
         <section id="learning" className="py-24">
           <div className="container-x">
-            <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="reveal flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="eyebrow">Learning Hub</span>
-                <h2 className="section-title mt-4">Read our posts</h2>
+                <h2 className="section-title mt-5">Read our posts</h2>
               </div>
               <a href="#contact" className="btn-outline">
                 View all
               </a>
             </div>
-            <div className="mt-12 grid gap-7 md:grid-cols-2">
-              {BLOG.map((b) => (
-                <article key={b.title} className="card overflow-hidden !p-0">
+            <div className="mt-14 grid gap-8 md:grid-cols-2">
+              {BLOG.map((b, i) => (
+                <article
+                  key={b.title}
+                  data-delay={i * 120}
+                  className="card reveal group overflow-hidden !p-0"
+                >
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <Image
                       src={b.img}
                       alt={b.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-[600ms] group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-7">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-accent">
+                  <div className="p-8">
+                    <span className="text-[13px] font-bold uppercase tracking-[0.12em] text-accent">
                       {b.tag}
                     </span>
-                    <h3 className="mt-2 text-xl font-bold text-ink">
+                    <h3 className="mt-3 text-2xl font-bold leading-snug text-ink transition-colors group-hover:text-accent-dark">
                       {b.title}
                     </h3>
-                    <p className="mt-2 text-sm text-ink/65">{b.desc}</p>
+                    <p className="mt-3 text-[17px] leading-relaxed text-ink/65">
+                      {b.desc}
+                    </p>
                   </div>
                 </article>
               ))}
@@ -598,19 +638,19 @@ export default function Home() {
         {/* ===================== PARTNERS ===================== */}
         <section className="border-y border-black/5 bg-white py-14">
           <div className="container-x">
-            <p className="text-center text-sm font-semibold uppercase tracking-[0.2em] text-ink/40">
-              Trusted by our partners & collaborators
+            <p className="text-center text-[15px] font-bold uppercase tracking-[0.2em] text-ink/40">
+              Trusted by our partners &amp; collaborators
             </p>
-            <div className="mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-              <div className="marquee-track flex w-max items-center gap-14">
+            <div className="mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+              <div className="marquee-track flex w-max items-center gap-16">
                 {[...LOGO_COUNT, ...LOGO_COUNT].map((n, i) => (
                   <Image
                     key={`${n}-${i}`}
                     src={`/images/logos/logo-${n}.png`}
                     alt={`Partner ${n}`}
-                    width={140}
-                    height={44}
-                    className="h-11 w-auto opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0"
+                    width={150}
+                    height={48}
+                    className="h-12 w-auto opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
                   />
                 ))}
               </div>
@@ -622,23 +662,23 @@ export default function Home() {
         <section id="contact" className="bg-ink py-24 text-white">
           <div className="container-x grid gap-14 lg:grid-cols-2">
             {/* Contact info */}
-            <div>
+            <div className="reveal">
               <span className="eyebrow bg-white/10 text-accent">Contact Us</span>
-              <h2 className="section-title mt-4 text-white">
+              <h2 className="section-title mt-5 text-white">
                 Train with the best — let&apos;s talk
               </h2>
-              <p className="mt-5 text-white/70">
+              <p className="mt-5 text-xl text-white/70">
                 Bridging the gap between industry and equipped resources in
                 Applied AI. Reach out to start your journey.
               </p>
 
-              <ul className="mt-9 space-y-5">
+              <ul className="mt-10 space-y-6">
                 <li className="flex items-start gap-4">
                   <span className="contact-ico">
                     <PinIcon />
                   </span>
                   <div>
-                    <p className="font-semibold">Address</p>
+                    <p className="text-lg font-semibold">Address</p>
                     <p className="text-white/70">
                       Manzoor Plaza, Blue Area, Islamabad, Pakistan
                     </p>
@@ -649,7 +689,7 @@ export default function Home() {
                     <MailIcon />
                   </span>
                   <div>
-                    <p className="font-semibold">Email</p>
+                    <p className="text-lg font-semibold">Email</p>
                     <a
                       href="mailto:info@loop.org.pk"
                       className="text-white/70 hover:text-accent"
@@ -663,7 +703,7 @@ export default function Home() {
                     <PhoneIcon />
                   </span>
                   <div>
-                    <p className="font-semibold">Phone</p>
+                    <p className="text-lg font-semibold">Phone</p>
                     <a
                       href="tel:+923314353994"
                       className="text-white/70 hover:text-accent"
@@ -677,7 +717,7 @@ export default function Home() {
                     <ClockIcon />
                   </span>
                   <div>
-                    <p className="font-semibold">Hours</p>
+                    <p className="text-lg font-semibold">Hours</p>
                     <p className="text-white/70">Mon–Fri, 9:00 AM – 5:00 PM</p>
                   </div>
                 </li>
@@ -685,18 +725,18 @@ export default function Home() {
             </div>
 
             {/* Newsletter form */}
-            <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-8 lg:p-10">
-              <h3 className="text-2xl font-bold">Stay tuned</h3>
-              <p className="mt-2 text-white/70">
+            <div className="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-8 lg:p-10" data-delay="120">
+              <h3 className="text-3xl font-bold">Stay tuned</h3>
+              <p className="mt-3 text-lg text-white/70">
                 Subscribe to our newsletter to hear the latest news.
               </p>
               <form
-                className="mt-7 space-y-4"
+                className="mt-8 space-y-5"
                 action="https://formsubmit.co/info@loop.org.pk"
                 method="POST"
               >
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-white/80">
+                  <label className="mb-2 block text-[15px] font-medium text-white/80">
                     First Name
                   </label>
                   <input
@@ -708,7 +748,7 @@ export default function Home() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-white/80">
+                  <label className="mb-2 block text-[15px] font-medium text-white/80">
                     Email
                   </label>
                   <input
@@ -722,7 +762,7 @@ export default function Home() {
                 <button type="submit" className="btn-primary w-full">
                   Subscribe
                 </button>
-                <p className="text-center text-xs text-white/50">
+                <p className="text-center text-sm text-white/50">
                   We respect your privacy. Unsubscribe at any time.
                 </p>
               </form>
@@ -744,9 +784,9 @@ export default function Home() {
                   height={40}
                   className="h-10 w-10 object-contain"
                 />
-                <span className="text-xl font-bold text-white">LOOP</span>
+                <span className="text-2xl font-extrabold text-white">LOOP</span>
               </div>
-              <p className="mt-4 max-w-sm text-sm">
+              <p className="mt-4 max-w-sm text-[15px] leading-relaxed">
                 Bridging the gap between industry and equipped resources in
                 Applied AI — a pioneer in equipping resources with hands-on
                 training and industry-ready projects.
@@ -774,8 +814,8 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="font-semibold text-white">Quick Links</h4>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <h4 className="text-lg font-bold text-white">Quick Links</h4>
+              <ul className="mt-5 space-y-3 text-[15px]">
                 <li><a href="#about" className="hover:text-accent">About Us</a></li>
                 <li><a href="#programs" className="hover:text-accent">Programs</a></li>
                 <li><a href="#lab" className="hover:text-accent">AI Innovation Lab</a></li>
@@ -785,8 +825,8 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="font-semibold text-white">Get in Touch</h4>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <h4 className="text-lg font-bold text-white">Get in Touch</h4>
+              <ul className="mt-5 space-y-3 text-[15px]">
                 <li>Manzoor Plaza, Blue Area, Islamabad</li>
                 <li>
                   <a href="mailto:info@loop.org.pk" className="hover:text-accent">

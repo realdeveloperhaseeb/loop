@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const NAV = [
-  { label: "About Us", href: "#about" },
+  { label: "About", href: "#about" },
   { label: "Programs", href: "#programs" },
   { label: "AI Innovation Lab", href: "#lab" },
   { label: "Learning Hub", href: "#learning" },
@@ -14,51 +14,83 @@ const NAV = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    const sections = NAV.map((n) => document.querySelector(n.href)).filter(
+      Boolean
+    ) as Element[];
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive("#" + e.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((s) => obs.observe(s));
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      obs.disconnect();
+    };
   }, []);
+
+  // Links are light over the dark hero; dark once the white bar appears.
+  const onLight = scrolled || open;
+  const linkBase = onLight ? "text-ink/75" : "text-white/85";
+  const brand = onLight ? "text-ink" : "text-white";
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/90 shadow-[0_4px_30px_rgba(0,0,0,0.06)] backdrop-blur-md"
+        onLight
+          ? "bg-white/95 shadow-[0_6px_30px_rgba(0,0,0,0.07)] backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
-      <nav className="container-x flex h-[72px] items-center justify-between">
-        <a href="#top" className="flex items-center gap-2.5">
+      <nav className="container-x flex h-[78px] items-center justify-between">
+        <a href="#top" className="flex items-center gap-3">
           <Image
             src="/images/logo.png"
             alt="LOOP logo"
-            width={44}
-            height={44}
-            className="h-11 w-11 object-contain"
+            width={48}
+            height={48}
+            className="h-12 w-12 object-contain"
           />
-          <span className="text-xl font-bold tracking-tight text-ink">
+          <span
+            className={`text-2xl font-extrabold tracking-tight transition-colors ${brand}`}
+          >
             LOOP
           </span>
         </a>
 
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-9 xl:flex">
           {NAV.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className="text-sm font-medium text-ink/80 transition-colors hover:text-accent"
+                className={`relative text-[15px] font-semibold transition-colors hover:text-accent ${
+                  active === item.href ? "text-accent" : linkBase
+                }`}
               >
                 {item.label}
+                <span
+                  className={`absolute -bottom-1.5 left-0 h-0.5 rounded-full bg-accent transition-all duration-300 ${
+                    active === item.href ? "w-full" : "w-0"
+                  }`}
+                />
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="hidden lg:block">
-          <a href="#contact" className="btn-primary py-2.5">
+        <div className="hidden xl:block">
+          <a href="#contact" className="btn-primary py-3 text-[15px]">
             Get Started
           </a>
         </div>
@@ -66,15 +98,15 @@ export default function Header() {
         <button
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-ink lg:hidden"
+          className={`flex h-11 w-11 items-center justify-center rounded-lg transition-colors xl:hidden ${brand}`}
         >
           <svg
-            width="24"
-            height="24"
+            width="26"
+            height="26"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="2.2"
             strokeLinecap="round"
           >
             {open ? (
@@ -95,17 +127,17 @@ export default function Header() {
 
       {/* Mobile menu */}
       <div
-        className={`overflow-hidden border-t border-black/5 bg-white transition-[max-height] duration-300 lg:hidden ${
-          open ? "max-h-96" : "max-h-0"
+        className={`overflow-hidden border-t border-black/5 bg-white transition-[max-height] duration-300 xl:hidden ${
+          open ? "max-h-[420px]" : "max-h-0"
         }`}
       >
-        <ul className="container-x flex flex-col gap-1 py-3">
+        <ul className="container-x flex flex-col gap-1 py-4">
           {NAV.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-3 py-3 text-sm font-medium text-ink/80 hover:bg-accent-light hover:text-accent"
+                className="block rounded-xl px-4 py-3.5 text-base font-semibold text-ink/80 hover:bg-accent-light hover:text-accent"
               >
                 {item.label}
               </a>
